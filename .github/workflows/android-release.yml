@@ -56,7 +56,6 @@ jobs:
           keytool -list -keystore android/app/geometry-cubano-release.jks -storepass "$KEYSTORE_PASSWORD" -alias "$KEY_ALIAS" >/dev/null
           python3 - <<'PY'
           from pathlib import Path
-          import re
           path = Path("android/app/build.gradle")
           source = path.read_text()
           signing = """
@@ -70,14 +69,19 @@ jobs:
               }
           """
           if "signingConfigs {" not in source:
-              source, count = re.subn(r'(android\\s*\\{)', r'\\1' + signing, source, count=1)
-              if count != 1:
+              marker = "android {"
+              position = source.find(marker)
+              if position < 0:
                   raise SystemExit("No se encontró el bloque android en app/build.gradle")
-          pattern = r'(buildTypes\\s*\\{\\s*release\\s*\\{)'
+              position += len(marker)
+              source = source[:position] + "\n" + signing + source[position:]
           if "signingConfig signingConfigs.release" not in source:
-              source, count = re.subn(pattern, r'\\1\\n            signingConfig signingConfigs.release', source, count=1)
-              if count != 1:
+              build_types = source.find("buildTypes {")
+              release = source.find("release {", build_types)
+              if build_types < 0 or release < 0:
                   raise SystemExit("No se encontró buildTypes.release en app/build.gradle")
+              position = release + len("release {")
+              source = source[:position] + "\n            signingConfig signingConfigs.release" + source[position:]
           path.write_text(source)
           PY
       - name: Build signed APK
