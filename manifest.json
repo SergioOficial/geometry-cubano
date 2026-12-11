@@ -1,12 +1,12 @@
 {
   "name": "Geometry Cubano",
   "short_name": "GeoCubano",
-  "description": "Minijuego de geometría basado en Geometry Dash",
-  "start_url": "index.html",
+  "description": "Juego de plataformas rítmico con identidad cubana.",
+  "start_url": "./",
   "scope": "./",
   "display": "standalone",
   "orientation": "landscape",
-  "background_color": "#0a0620",
+  "background_color": "#050b20",
   "theme_color": "#00e5ff",
   "lang": "es",
   "icons": [
@@ -22,9 +22,9 @@
       "type": "image/png"
     },
     {
-      "src" : "icon-512.png",
-      "sizes" : "512x512",
-      "type" : imagen/png"
-}
+      "src": "icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
   ]
 }
