@@ -8,6 +8,7 @@
 
 [![Jugar ahora](https://img.shields.io/badge/▶_JUGAR_AHORA-00C9D8?style=for-the-badge&logo=googlechrome&logoColor=white)](https://sergiooficial.github.io/geometry-cubano/)
 [![Descargar APK](https://img.shields.io/badge/⬇_DESCARGAR_APK-E32645?style=for-the-badge&logo=android&logoColor=white)](https://github.com/SergioOficial/geometry-cubano/releases)
+[![Descargar ZIP](https://img.shields.io/badge/⬇_DESCARGAR_ZIP-7B4DFF?style=for-the-badge&logo=github&logoColor=white)](https://github.com/SergioOficial/geometry-cubano/archive/refs/heads/main.zip)
 [![Ver código](https://img.shields.io/badge/⌘_CÓDIGO-171923?style=for-the-badge&logo=github&logoColor=white)](https://github.com/SergioOficial/geometry-cubano)
 
 </div>
@@ -37,6 +38,7 @@ Geometry Cubano es una versión con identidad propia inspirada en los juegos de 
 |---|---|
 | Jugar en el navegador | [Abrir Geometry Cubano](https://sergiooficial.github.io/geometry-cubano/) |
 | APK Android | [Ver versiones y APK disponibles](https://github.com/SergioOficial/geometry-cubano/releases) |
+| Proyecto ZIP | [Descargar código en ZIP](https://github.com/SergioOficial/geometry-cubano/archive/refs/heads/main.zip) |
 | Código fuente | [Repositorio oficial](https://github.com/SergioOficial/geometry-cubano) |
 
 **Nota:** la sección de Releases mostrará la APK cuando se publique una versión Android. No descargues APK de fuentes no oficiales.
