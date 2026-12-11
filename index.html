@@ -262,7 +262,8 @@ body{padding:0;touch-action: manipulation}
 }
 .menu-btn.green{background:linear-gradient(135deg,#00a86b,#005c58)}
 .menu-btn.small{font-size:clamp(7px,1.5vmin,11px);padding:clamp(4px,1vmin,7px) clamp(6px,1.4vmin,10px)}
-#hint{font-size:clamp(7px,1.5vmin,11px);margin:0;letter-spacing:1px}
+#hint{position:absolute;left:0;bottom:3px;width:100%;z-index:25;pointer-events:none;font-size:clamp(7px,1.5vmin,11px);margin:0;letter-spacing:1px;text-shadow:0 1px 5px #000}
+#menu{padding-bottom:clamp(18px,4vmin,28px)}
 @media (max-height:420px){
   #menu{gap:2px;padding:4px 8px}
   #menu .flag{display:none}
