@@ -188,6 +188,102 @@
     cursor:pointer; font-family: inherit; font-weight:700; font-size:11px;
     backdrop-filter: blur(4px);
   }
+
+/* ===== AJUSTE RESPONSIVE: PANTALLA COMPLETA SIN DESBORDES ===== */
+html,body{
+  width:100%;height:100%;height:100dvh;min-height:0;
+  overflow:hidden!important;overscroll-behavior:none;
+}
+body{padding:0;touch-action: manipulation}
+#wrap{
+  width:min(100vw,180dvh,1100px);
+  height:auto;
+  aspect-ratio:9 / 5;
+  max-height:100dvh;
+  position:relative;
+  flex:0 0 auto;
+}
+#game{width:100%;height:100%;aspect-ratio:9 / 5;object-fit:fill;border-radius:0}
+.overlay{
+  inset:0;width:100%;height:100%;min-height:0;
+  overflow:hidden!important;overscroll-behavior:none;
+  border-radius:0;padding:clamp(5px,1.5vmin,14px);
+  gap:clamp(2px,0.8vmin,8px);
+}
+#menu{
+  justify-content:space-evenly;
+  background:
+    linear-gradient(115deg,rgba(3,8,24,.96),rgba(5,22,52,.94) 48%,rgba(42,5,29,.95)),
+    repeating-linear-gradient(135deg,transparent 0 18px,rgba(0,229,255,.045) 18px 20px);
+  border:2px solid rgba(0,229,255,.7);
+  box-shadow:inset 0 0 35px rgba(0,229,255,.12),inset 0 0 70px rgba(207,20,43,.12);
+}
+#menu:before{
+  content:"GC / CALLE • RITMO • RETO";
+  position:absolute;top:7px;right:12px;
+  color:rgba(255,255,255,.32);font-size:clamp(7px,1.2vmin,10px);
+  font-weight:900;letter-spacing:2px;pointer-events:none;
+}
+#menu .flag{font-size:clamp(11px,2.3vmin,20px);letter-spacing:3px;margin:0}
+#menu h1{
+  font-size:clamp(19px,5vmin,42px);letter-spacing:clamp(1px,.45vmin,4px);
+  text-shadow:3px 3px 0 rgba(207,20,43,.55),-2px -2px 0 rgba(0,229,255,.25);
+}
+#menu .tagline{font-size:clamp(8px,1.8vmin,12px);margin:0;color:#ffd45a;letter-spacing:1.5px}
+.section-label{
+  font-size:clamp(8px,1.65vmin,11px);letter-spacing:2px;
+  margin:0;align-self:center;padding:0;color:#00e5ff;
+  text-shadow:0 0 10px rgba(0,229,255,.55)
+}
+#iconRow{gap:clamp(4px,1vmin,9px);margin:0;flex-wrap:nowrap}
+.icon-btn{width:clamp(27px,6vmin,46px);height:clamp(27px,6vmin,46px);padding:3px;border-radius:8px;background:#101a2d}
+#levelButtons{
+  display:grid;grid-template-columns:repeat(5,minmax(0,1fr));
+  gap:clamp(4px,1vmin,9px);width:100%;max-width:900px;margin:0;
+}
+.level-btn{
+  min-width:0;padding:clamp(4px,1vmin,9px) 3px;
+  border:1px solid #00d9e8;border-radius:7px;
+  background:linear-gradient(145deg,rgba(0,42,65,.96),rgba(20,14,35,.98));
+  box-shadow:inset 0 -3px 0 rgba(207,20,43,.65);
+}
+.level-btn .name{font-size:clamp(8px,1.8vmin,13px);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.level-btn .sub{font-size:clamp(6px,1.35vmin,9px);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.level-btn .coins{margin-top:2px;gap:2px}
+.level-btn .coin{width:clamp(5px,1.2vmin,8px);height:clamp(5px,1.2vmin,8px)}
+.level-btn .progress-line{margin-top:3px;height:2px}
+.btn-row{gap:clamp(4px,1vmin,9px);flex-wrap:nowrap;width:100%;max-width:900px}
+.menu-btn{
+  min-width:0;padding:clamp(5px,1.3vmin,10px) clamp(7px,1.8vmin,15px);
+  font-size:clamp(8px,1.7vmin,12px);border-radius:7px;
+  border:1px solid rgba(255,255,255,.35);
+  box-shadow:0 3px 0 rgba(0,0,0,.4),0 0 12px rgba(207,20,43,.18);
+  background:linear-gradient(135deg,#e32745,#8a0e1c);
+}
+.menu-btn.green{background:linear-gradient(135deg,#00a86b,#005c58)}
+.menu-btn.small{font-size:clamp(7px,1.5vmin,11px);padding:clamp(4px,1vmin,7px) clamp(6px,1.4vmin,10px)}
+#hint{font-size:clamp(7px,1.5vmin,11px);margin:0;letter-spacing:1px}
+@media (max-height:420px){
+  #menu{gap:2px;padding:4px 8px}
+  #menu .flag{display:none}
+  #menu .tagline{margin-top:1px}
+  .section-label{font-size:8px}
+  #iconRow{gap:4px}
+  .icon-btn{width:28px;height:28px}
+  #levelButtons{gap:4px}
+  .level-btn{padding:3px 2px}
+  .btn-row{gap:4px}
+  .menu-btn{padding:4px 7px}
+  #hint{font-size:7px}
+}
+@media (max-width:520px){
+  #levelButtons{grid-template-columns:repeat(5,minmax(0,1fr))}
+  .level-btn .sub{letter-spacing:0}
+}
+@media (orientation:portrait){
+  #wrap{width:min(100vw,180dvh);max-height:100dvh}
+}
+
 </style>
 </head>
 <body>
